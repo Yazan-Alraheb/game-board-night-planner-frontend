@@ -1,98 +1,155 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Dices, Menu, Plus, X } from "lucide-react";
+import {
+  ChevronDown,
+  Dices,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  MessageCircle,
+  Users,
+  X,
+} from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/lib/routes";
 import { useAuth } from "@/auth/useAuth";
 
-
+// Main links stay in the bar. Social links moved into the profile dropdown.
 const NAV_ITEMS = [
   { label: "Home", to: ROUTES.home },
   { label: "Find a Game", to: ROUTES.findGame },
   { label: "Browse", to: ROUTES.browse },
   { label: "My Collection", to: ROUTES.collection },
-  { label: "Friends", to: ROUTES.friends },
-  { label: "Messages", to: ROUTES.messages },
+] as const;
+
+const SOCIAL_ITEMS = [
+  { label: "Friends", to: ROUTES.friends, icon: Users },
+  { label: "Messages", to: ROUTES.messages, icon: MessageCircle },
 ] as const;
 
 const MOBILE_MENU_ID = "mobile-navigation";
+const PROFILE_MENU_ID = "profile-menu";
 
-
+// Soft brand-colored glow used on hover across the navbar
+const HOVER_GLOW = "hover:shadow-[0_0_18px_-4px_var(--color-brand)]";
 
 function navLinkClass(isActive: boolean) {
   return cn(
-    "rounded-lg px-4 py-2 text-base font-medium transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+    "rounded-lg px-4 py-2 text-base font-medium transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+    isActive
+      ? "text-brand-strong"
+      : "text-muted-foreground hover:text-brand-strong"
+  );
+}
+
+function menuItemClass(isActive = false) {
+  return cn(
+    "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-[color,background-color,box-shadow] duration-200 focus-visible:bg-brand-soft focus-visible:outline-none",
     isActive
       ? "bg-brand-soft text-brand-strong"
-      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+      : "text-foreground hover:bg-brand-soft hover:text-brand-strong",
+    "hover:shadow-[0_0_14px_-6px_var(--color-brand)]"
   );
+}
+
+function getInitials(name?: string | null) {
+  if (!name) return "?";
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
 }
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
+  const profileButtonRef = useRef<HTMLButtonElement>(null);
+
   const { session, signOut } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeAll = () => {
+    setMenuOpen(false);
+    setProfileOpen(false);
+  };
 
   const previousPage =
-    !pathname ||
-    pathname === ROUTES.login ||
-    pathname === ROUTES.register
+    !pathname || pathname === ROUTES.login || pathname === ROUTES.register
       ? ROUTES.home
       : pathname;
 
-  const loginHref =
-    `${ROUTES.login}?next=${encodeURIComponent(previousPage)}`;
+  const loginHref = `${ROUTES.login}?next=${encodeURIComponent(previousPage)}`;
 
   function handleLogout() {
     signOut();
-    closeMenu();
+    closeAll();
     router.replace(ROUTES.login);
   }
 
+  // Escape closes whichever menu is open
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !profileOpen) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key !== "Escape") return;
+      if (profileOpen) profileButtonRef.current?.focus();
+      setMenuOpen(false);
+      setProfileOpen(false);
     };
 
     window.addEventListener("keydown", onKeyDown);
-
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
+  }, [menuOpen, profileOpen]);
+
+  // Clicking outside the profile dropdown closes it
+  useEffect(() => {
+    if (!profileOpen) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (!profileRef.current?.contains(event.target as Node)) {
+        setProfileOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [profileOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
+        {/* Logo */}
         <Link
           href={ROUTES.home}
-          onClick={closeMenu}
-          className="flex items-center gap-3 rounded-lg focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          onClick={closeAll}
+          className="group flex items-center gap-3 rounded-lg focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
-          <span className="flex size-10 items-center justify-center rounded-xl bg-brand text-brand-foreground">
-            <Dices className="size-5" aria-hidden="true" />
+          <span className="flex size-10 items-center justify-center rounded-xl bg-brand text-brand-foreground transition-shadow duration-200 group-hover:shadow-[0_0_20px_-2px_var(--color-brand)]">
+            <Dices
+              className="size-5 transition-transform duration-300 group-hover:rotate-12"
+              aria-hidden="true"
+            />
           </span>
-
           <span className="font-heading text-xl font-bold tracking-tight">
             GameNight
           </span>
         </Link>
 
+        {/* Desktop links */}
         <nav aria-label="Main" className="mx-auto hidden lg:block">
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <Link
                   href={item.to}
-                  aria-current={
-                    pathname === item.to ? "page" : undefined
-                  }
+                  aria-current={pathname === item.to ? "page" : undefined}
                   className={navLinkClass(pathname === item.to)}
                 >
                   {item.label}
@@ -102,50 +159,130 @@ function Navbar() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 lg:ml-0">
-          <Link
-            href={ROUTES.createGameNight}
-            className={cn(
-              buttonVariants(),
-              "hidden h-11 rounded-xl bg-brand-strong px-5 text-base font-semibold text-brand-foreground hover:bg-brand sm:inline-flex"
-            )}
-          >
-            Create Game Night
-          </Link>
-
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
           {session ? (
-            <div className="hidden items-center gap-3 lg:flex">
-              <Link
-                href={ROUTES.dashboard}
-                className="font-semibold text-brand-strong hover:underline"
-              >
-                {session.user.name}
-              </Link>
-
+            /* Profile dropdown */
+            <div ref={profileRef} className="relative">
               <button
+                ref={profileButtonRef}
                 type="button"
-                onClick={handleLogout}
+                aria-expanded={profileOpen}
+                aria-controls={PROFILE_MENU_ID}
+                aria-label="Account menu"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setProfileOpen((open) => !open);
+                }}
                 className={cn(
-                  buttonVariants({ variant: "outline" }),
-                  "h-10 rounded-xl px-4"
+                  "flex items-center gap-1.5 rounded-full p-1 pr-2 transition-shadow duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                  "hover:shadow-[0_0_0_3px_var(--color-brand-soft),0_0_22px_-4px_var(--color-brand)]",
+                  profileOpen &&
+                    "shadow-[0_0_0_3px_var(--color-brand-soft),0_0_22px_-4px_var(--color-brand)]"
                 )}
               >
-                Log Out
+                <span className="flex size-9 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand-foreground">
+                  {getInitials(session.user.name)}
+                </span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn(
+                    "size-4 text-muted-foreground transition-transform duration-200",
+                    profileOpen && "rotate-180"
+                  )}
+                />
               </button>
+
+              <div
+                id={PROFILE_MENU_ID}
+                className={cn(
+                  "absolute top-full right-0 mt-2 w-64 origin-top-right rounded-2xl border bg-white p-2 shadow-xl transition duration-150 ease-out",
+                  profileOpen
+                    ? "visible translate-y-0 scale-100 opacity-100"
+                    : "pointer-events-none invisible -translate-y-1 scale-95 opacity-0"
+                )}
+              >
+                {/* Account header */}
+                <div className="flex items-center gap-3 px-3 py-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand-foreground">
+                    {getInitials(session.user.name)}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold">
+                      {session.user.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Signed in
+                    </p>
+                  </div>
+                </div>
+
+                <div className="my-1 h-px bg-border" />
+
+                {/* Social */}
+                <p className="px-3 pt-2 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                  Social
+                </p>
+                <ul>
+                  {SOCIAL_ITEMS.map(({ label, to, icon: Icon }) => (
+                    <li key={to}>
+                      <Link
+                        href={to}
+                        onClick={closeAll}
+                        aria-current={pathname === to ? "page" : undefined}
+                        className={menuItemClass(pathname === to)}
+                      >
+                        <Icon className="size-4" aria-hidden="true" />
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="my-1 h-px bg-border" />
+
+                {/* Account */}
+                <ul>
+                  <li>
+                    <Link
+                      href={ROUTES.dashboard}
+                      onClick={closeAll}
+                      aria-current={
+                        pathname === ROUTES.dashboard ? "page" : undefined
+                      }
+                      className={menuItemClass(pathname === ROUTES.dashboard)}
+                    >
+                      <LayoutDashboard className="size-4" aria-hidden="true" />
+                      Dashboard
+                    </Link>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className={menuItemClass()}
+                    >
+                      <LogOut className="size-4" aria-hidden="true" />
+                      Log Out
+                    </button>
+                  </li>
+                </ul>
+              </div>
             </div>
           ) : (
             <Link
               href={loginHref}
-              onClick={closeMenu}
+              onClick={closeAll}
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                "h-10 rounded-xl border-brand-strong px-5 font-semibold text-brand-strong hover:bg-brand-soft"
+                "h-10 rounded-xl border-brand-strong px-5 font-semibold text-brand-strong transition-shadow duration-200 hover:bg-brand-soft",
+                HOVER_GLOW
               )}
             >
               Log In
             </Link>
           )}
 
+          {/* Mobile hamburger */}
           <button
             type="button"
             className={cn(
@@ -155,17 +292,17 @@ function Navbar() {
             aria-expanded={menuOpen}
             aria-controls={MOBILE_MENU_ID}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => {
+              setProfileOpen(false);
+              setMenuOpen((open) => !open);
+            }}
           >
-            {menuOpen ? (
-              <X aria-hidden="true" />
-            ) : (
-              <Menu aria-hidden="true" />
-            )}
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
       </div>
 
+      {/* Mobile menu: main links only (social + account live in the profile dropdown) */}
       {menuOpen && (
         <nav
           id={MOBILE_MENU_ID}
@@ -177,60 +314,14 @@ function Navbar() {
               <li key={item.to}>
                 <Link
                   href={item.to}
-                  onClick={closeMenu}
-                  aria-current={
-                    pathname === item.to ? "page" : undefined
-                  }
-                  className={cn(
-                    navLinkClass(pathname === item.to),
-                    "block"
-                  )}
+                  onClick={closeAll}
+                  aria-current={pathname === item.to ? "page" : undefined}
+                  className={cn(navLinkClass(pathname === item.to), "block")}
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
-
-            {session && (
-              <>
-                <li>
-                  <Link
-                    href={ROUTES.dashboard}
-                    onClick={closeMenu}
-                    className={cn(
-                      navLinkClass(pathname === ROUTES.dashboard),
-                      "block"
-                    )}
-                  >
-                    Dashboard ({session.user.name})
-                  </Link>
-                </li>
-
-                <li>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="w-full rounded-lg px-4 py-2 text-left font-medium text-brand-strong hover:bg-brand-soft"
-                  >
-                    Log Out
-                  </button>
-                </li>
-              </>
-            )}
-
-            <li className="pt-2 sm:hidden">
-              <Link
-                href={ROUTES.createGameNight}
-                onClick={closeMenu}
-                className={cn(
-                  buttonVariants(),
-                  "h-11 w-full rounded-xl bg-brand-strong text-base font-semibold text-brand-foreground hover:bg-brand"
-                )}
-              >
-                <Plus aria-hidden="true" />
-                Create Game Night
-              </Link>
-            </li>
           </ul>
         </nav>
       )}
