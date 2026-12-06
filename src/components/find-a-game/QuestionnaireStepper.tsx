@@ -44,7 +44,7 @@ function QuestionnaireStepper({ steps, current }: QuestionnaireStepperProps) {
                 <span
                   className={cn(
                     "text-center text-xs sm:text-sm",
-                    active ? "font-semibold text-brand-strong" : "text-muted-foreground",
+                    active ? "font-semibold text-brand-text" : "text-muted-foreground",
                   )}
                 >
                   {step.label}

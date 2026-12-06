@@ -126,7 +126,7 @@ function BrowseGames() {
         </p>
 
         {/* Search and filter controls. */}
-        <div className="mt-8 rounded-2xl bg-white p-5">
+        <div className="mt-8 rounded-2xl bg-card p-5">
           {/* Search bar. */}
           <div>
             <label

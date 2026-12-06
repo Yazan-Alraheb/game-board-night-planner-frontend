@@ -23,7 +23,7 @@ function GameImage({ gameId, name, imageUrl, className, placeholderClassName }: 
   const showImage = imageUrl !== null && imageUrl !== "" && imageUrl !== failedUrl;
 
   return (
-    <div className={cn("relative overflow-hidden bg-white", className)}>
+    <div className={cn("relative overflow-hidden bg-card", className)}>
       {showImage ? (
         <img
           src={imageUrl}

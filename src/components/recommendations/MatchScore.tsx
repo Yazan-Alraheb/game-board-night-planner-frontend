@@ -13,7 +13,7 @@ function MatchScore({ score, size = "default" }: MatchScoreProps) {
 
   return (
     <div className="flex items-center gap-3">
-      <p className={cn("shrink-0 font-bold text-brand-strong", size === "sm" ? "text-sm" : "text-base")}>
+      <p className={cn("shrink-0 font-bold text-brand-text", size === "sm" ? "text-sm" : "text-base")}>
         {rounded}% <span className="font-medium">match</span>
       </p>
       <div aria-hidden="true" className="h-2 min-w-12 flex-1 overflow-hidden rounded-full bg-brand-soft">

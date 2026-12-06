@@ -41,8 +41,8 @@ function GameNightCardSkeleton() {
 /** Dashed panel used for the empty and signed-out states. */
 function EmptyPanel({ title, children, action }: { title: string; children: ReactNode; action: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-2xl border-2 border-dashed border-brand/30 bg-white px-6 py-10 text-center sm:py-12">
-      <span className="flex size-14 items-center justify-center rounded-full bg-brand-soft text-brand-strong">
+    <div className="flex flex-col items-center gap-4 rounded-2xl border-2 border-dashed border-brand/30 bg-card px-6 py-10 text-center sm:py-12">
+      <span className="flex size-14 items-center justify-center rounded-full bg-brand-soft text-brand-text">
         <CalendarPlus className="size-7" aria-hidden="true" />
       </span>
       <div className="space-y-1">
@@ -109,7 +109,7 @@ function UpcomingGameNightsSection() {
       {state.status === "error" && (
         <div
           role="alert"
-          className="flex flex-col items-start gap-4 rounded-2xl border border-destructive/20 bg-white p-6 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col items-start gap-4 rounded-2xl border border-destructive/20 bg-card p-6 sm:flex-row sm:items-center sm:justify-between"
         >
           <p className="text-base">
             We couldn&apos;t load your game nights right now. Please check your connection and try
@@ -141,7 +141,7 @@ function UpcomingGameNightsSection() {
               <p className="mt-4 text-muted-foreground">
                 <Link
                   href={ROUTES.gameNights}
-                  className="rounded-sm font-semibold text-brand-strong hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="rounded-sm font-semibold text-brand-text hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                 >
                   More upcoming game nights
                 </Link>

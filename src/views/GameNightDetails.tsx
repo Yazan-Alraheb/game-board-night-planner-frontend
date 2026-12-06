@@ -460,8 +460,8 @@ function LoadingPage() {
         Loading game night…
       </p>
       <div aria-hidden="true" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)]">
-        <Card className="h-64 animate-pulse rounded-2xl bg-white" />
-        <Card className="h-64 animate-pulse rounded-2xl bg-white" />
+        <Card className="h-64 animate-pulse rounded-2xl bg-card" />
+        <Card className="h-64 animate-pulse rounded-2xl bg-card" />
       </div>
     </PageShell>
   );
@@ -476,7 +476,7 @@ function NotFoundPage({
 }) {
   return (
     <PageShell title={<h1 className="mt-4 font-heading text-4xl font-bold">{title}</h1>}>
-      <div className="flex flex-col items-center rounded-2xl border bg-white px-6 py-12 text-center">
+      <div className="flex flex-col items-center rounded-2xl border bg-card px-6 py-12 text-center">
         <p role="alert" className="max-w-md text-lg text-foreground/80">
           {message}
         </p>
@@ -496,7 +496,7 @@ function Notices({ notice, onDismiss }: { notice: Notice | null; onDismiss: () =
       <div
         className={cn(
           "mb-6 flex items-start justify-between gap-3 rounded-xl px-4 py-3 font-medium",
-          tone === "success" ? "bg-brand-soft text-brand-strong" : "bg-destructive/10 text-destructive",
+          tone === "success" ? "bg-brand-soft text-brand-text" : "bg-destructive/10 text-destructive",
         )}
       >
         <p className="flex min-w-0 items-start gap-2">
@@ -507,7 +507,7 @@ function Notices({ notice, onDismiss }: { notice: Notice | null; onDismiss: () =
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss message"
-          className="-m-2 flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="-m-2 flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           <X className="size-4" aria-hidden="true" />
         </button>
@@ -678,7 +678,7 @@ function YourStatusCard({
             <button
               type="button"
               onClick={onDelete}
-              className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-destructive bg-white px-4 font-semibold text-destructive hover:bg-destructive/10 focus-visible:ring-3 focus-visible:ring-destructive/30 focus-visible:outline-none"
+              className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-destructive bg-card px-4 font-semibold text-destructive hover:bg-destructive/10 focus-visible:ring-3 focus-visible:ring-destructive/30 focus-visible:outline-none"
             >
               <Trash2 className="size-4" aria-hidden="true" />
               Delete game night

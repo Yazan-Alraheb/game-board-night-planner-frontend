@@ -170,7 +170,7 @@ export default function OutgoingRequests({
 
       {/* Success message */}
       {message && (
-        <p role="status" className="text-sm text-brand-strong">
+        <p role="status" className="text-sm text-brand-text">
           {message}
         </p>
       )}
@@ -206,7 +206,7 @@ export default function OutgoingRequests({
                   </h3>
 
                   {user?.username && (
-                    <p className="break-words text-sm font-medium text-brand-strong">
+                    <p className="break-words text-sm font-medium text-brand-text">
                       @{user.username}
                     </p>
                   )}

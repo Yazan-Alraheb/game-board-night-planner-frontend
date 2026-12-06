@@ -527,7 +527,7 @@ function ProfileEditor({ session }: { session: AuthResponse }) {
                       className={cn(
                         "flex cursor-pointer items-center rounded-xl border px-4 py-3 text-sm focus-within:ring-2 focus-within:ring-brand",
                         selected
-                          ? "border-brand-strong bg-brand-soft text-brand-strong"
+                          ? "border-brand-text bg-brand-soft text-brand-text"
                           : "border-input bg-background hover:bg-muted"
                       )}
                     >
@@ -563,7 +563,7 @@ function ProfileEditor({ session }: { session: AuthResponse }) {
           )}
 
           {message && (
-            <p role="status" className="text-sm text-brand-strong">
+            <p role="status" className="text-sm text-brand-text">
               {message}
             </p>
           )}

@@ -39,7 +39,7 @@ function SummaryRow({ label, editStep, onEdit, children }: SummaryRowProps) {
         type="button"
         variant="ghost"
         onClick={() => onEdit(editStep)}
-        className="h-10 shrink-0 rounded-xl px-3 text-brand-strong hover:bg-brand-soft hover:text-brand-strong"
+        className="h-10 shrink-0 rounded-xl px-3 text-brand-text hover:bg-brand-soft hover:text-brand-text"
       >
         <Pencil aria-hidden="true" />
         Edit<span className="sr-only"> {label.toLowerCase()}</span>

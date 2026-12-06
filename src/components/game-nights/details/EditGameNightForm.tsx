@@ -167,7 +167,7 @@ function EditGameNightForm({ gameNight, onSave, onCancel, onNoChanges }: EditGam
           type="button"
           onClick={onCancel}
           disabled={submitting}
-          className="inline-flex h-11 items-center justify-center rounded-xl border border-brand-strong px-5 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50"
+          className="inline-flex h-11 items-center justify-center rounded-xl border border-brand-text px-5 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50"
         >
           Cancel editing
         </button>

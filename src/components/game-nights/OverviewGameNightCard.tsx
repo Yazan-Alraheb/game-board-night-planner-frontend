@@ -100,7 +100,7 @@ function OverviewGameNightCard({
         {/* A separate link rather than a whole-card link, so it never wraps the RSVP buttons. */}
         <Link
           href={gameNightPath(gameNight.id)}
-          className="mt-4 -ml-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-2 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="mt-4 -ml-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-2 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           View details
           <span className="sr-only"> for {gameNight.name}</span>
@@ -142,7 +142,7 @@ function Attendees({
       <div role="status" className="flex items-center gap-3">
         <span className="flex -space-x-2" aria-hidden="true">
           {[0, 1, 2].map((index) => (
-            <span key={index} className="size-10 animate-pulse rounded-full bg-muted ring-2 ring-white" />
+            <span key={index} className="size-10 animate-pulse rounded-full bg-muted ring-2 ring-card" />
           ))}
         </span>
         <span className="text-sm text-muted-foreground">Loading attendees…</span>
@@ -159,7 +159,7 @@ function Attendees({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           <RotateCcw className="size-4" aria-hidden="true" />
           Retry

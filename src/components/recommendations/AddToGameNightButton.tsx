@@ -41,7 +41,7 @@ function AddToGameNightButton({ gameName, status, disabled, onAdd }: AddToGameNi
         aria-label={accessibleName}
         className={
           done
-            ? "h-11 w-full rounded-xl border-brand-strong/40 bg-brand-soft text-base text-brand-strong disabled:opacity-100"
+            ? "h-11 w-full rounded-xl border-brand-text/40 bg-brand-soft text-base text-brand-text disabled:opacity-100"
             : "h-11 w-full rounded-xl bg-brand-strong text-base font-semibold text-brand-foreground hover:bg-brand"
         }
       >
@@ -57,7 +57,7 @@ function AddToGameNightButton({ gameName, status, disabled, onAdd }: AddToGameNi
 
       {/* Announces the result of an add (success or this game's error). */}
       <p role="status" className="text-sm empty:hidden">
-        {status.state === "added" && <span className="text-brand-strong">Added {gameName} to the game night.</span>}
+        {status.state === "added" && <span className="text-brand-text">Added {gameName} to the game night.</span>}
         {status.state === "error" && <span className="text-destructive">{status.message}</span>}
       </p>
     </div>

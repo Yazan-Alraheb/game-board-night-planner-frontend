@@ -47,7 +47,7 @@ export function GameLoadError({ message, onRetry }: { message: string; onRetry: 
         </button>
         <Link
           href={ROUTES.browse}
-          className="inline-block rounded-lg border border-brand-strong px-5 py-3 text-brand-strong"
+          className="inline-block rounded-lg border border-brand-text px-5 py-3 text-brand-text"
         >
           Back to games
         </Link>

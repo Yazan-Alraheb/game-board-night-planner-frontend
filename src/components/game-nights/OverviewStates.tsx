@@ -36,7 +36,7 @@ export function OverviewSkeleton() {
               <div className="mt-3 h-4 w-2/5 animate-pulse rounded bg-muted" />
               <div className="mt-6 flex -space-x-2">
                 {[0, 1, 2].map((avatar) => (
-                  <span key={avatar} className="size-10 animate-pulse rounded-full bg-muted ring-2 ring-white" />
+                  <span key={avatar} className="size-10 animate-pulse rounded-full bg-muted ring-2 ring-card" />
                 ))}
               </div>
             </Card>
@@ -57,8 +57,8 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border-2 border-dashed border-border bg-white/60 px-6 py-12 text-center">
-      <CalendarX2 className="size-10 text-brand-strong/60" aria-hidden="true" />
+    <div className="flex flex-col items-center rounded-2xl border-2 border-dashed border-border bg-card/60 px-6 py-12 text-center">
+      <CalendarX2 className="size-10 text-brand-text/60" aria-hidden="true" />
       <p className="mt-4 font-heading text-lg font-semibold">{title}</p>
       {description && <p className="mt-1 max-w-md text-muted-foreground">{description}</p>}
       {action && <div className="mt-6 flex flex-wrap justify-center gap-3">{action}</div>}
@@ -68,7 +68,7 @@ export function EmptyState({
 
 export function LoadErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border bg-white px-6 py-12 text-center">
+    <div className="flex flex-col items-center rounded-2xl border bg-card px-6 py-12 text-center">
       <p role="alert" className="max-w-md font-medium text-destructive">
         {message}
       </p>

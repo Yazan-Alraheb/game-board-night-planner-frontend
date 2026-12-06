@@ -66,7 +66,7 @@ export default function ConversationList({
               className={cn(
                 "flex w-full items-center gap-3 rounded-xl p-3 text-left hover:bg-muted",
                 focusRing,
-                selected && "bg-brand-soft text-brand-strong hover:bg-brand-soft",
+                selected && "bg-brand-soft text-brand-text hover:bg-brand-soft",
               )}
             >
               {others[0] && <ChatAvatar person={others[0]} className="size-10 text-sm" />}

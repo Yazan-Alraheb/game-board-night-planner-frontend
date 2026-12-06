@@ -20,7 +20,7 @@ interface AnswersSummaryProps {
 
 function Chip({ children }: { children: ReactNode }) {
   return (
-    <li className="rounded-full border border-border bg-white px-3.5 py-1.5 text-sm text-foreground">
+    <li className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-foreground">
       {children}
     </li>
   );
@@ -31,7 +31,7 @@ function AnswersSummary({ request, gameNight, onEdit }: AnswersSummaryProps) {
   return (
     <section
       aria-labelledby="answers-heading"
-      className="rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-7"
+      className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -51,7 +51,7 @@ function AnswersSummary({ request, gameNight, onEdit }: AnswersSummaryProps) {
           type="button"
           variant="outline"
           onClick={onEdit}
-          className="h-10 rounded-xl px-4 text-brand-strong hover:bg-brand-soft hover:text-brand-strong"
+          className="h-10 rounded-xl px-4 text-brand-text hover:bg-brand-soft hover:text-brand-text"
         >
           <Pencil aria-hidden="true" />
           Edit answers

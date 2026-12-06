@@ -98,13 +98,13 @@ function Results({ userId }: ResultsProps) {
             role="status"
             className="mx-auto mt-6 flex max-w-3xl flex-col items-start gap-3 rounded-2xl border border-brand/30 bg-brand-soft px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between"
           >
-            <p className="flex items-start gap-2 text-brand-strong">
+            <p className="flex items-start gap-2 text-brand-text">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               You&apos;ve changed your answers since these results were made.
             </p>
             <Link
               href={ROUTES.findGame}
-              className="shrink-0 font-semibold text-brand-strong underline underline-offset-4"
+              className="shrink-0 font-semibold text-brand-text underline underline-offset-4"
             >
               Get updated recommendations
             </Link>
@@ -174,7 +174,7 @@ function Results({ userId }: ResultsProps) {
               type="button"
               variant="outline"
               onClick={handleStartOver}
-              className="h-12 rounded-xl bg-white px-6 text-base"
+              className="h-12 rounded-xl bg-card px-6 text-base"
             >
               <RotateCcw aria-hidden="true" />
               Start Over
@@ -207,10 +207,10 @@ interface AddAccessNoticeProps {
 
 /** Explains why Add controls are missing, loading or blocked. Shows nothing when adding works. */
 function AddAccessNotice({ access, onRetryHost, selectedStatus, onRetrySelected, eventError }: AddAccessNoticeProps) {
-  const info = "flex items-start gap-2 rounded-2xl border border-border bg-white px-4 py-3 text-sm text-muted-foreground";
+  const info = "flex items-start gap-2 rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground";
   const problem =
     "flex flex-col items-start gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between";
-  const retryButton = "h-9 shrink-0 rounded-lg bg-white px-3 text-foreground";
+  const retryButton = "h-9 shrink-0 rounded-lg bg-card px-3 text-foreground";
 
   if (access.kind === "guest") {
     return (

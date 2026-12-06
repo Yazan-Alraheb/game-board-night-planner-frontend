@@ -63,7 +63,7 @@ function CategoryPicker({ categories, selected, onToggle, onRetry, error }: Cate
                     "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-brand/40",
                     checked
                       ? "border-brand-strong bg-brand-strong text-brand-foreground"
-                      : "border-border bg-white text-foreground hover:border-brand/60 hover:bg-brand-soft/40",
+                      : "border-border bg-card text-foreground hover:border-brand/60 hover:bg-brand-soft/40",
                   )}
                 >
                   <input

@@ -55,7 +55,7 @@ function GameNightCard({ gameNight, role, members }: GameNightCardProps) {
         <Badge
           className={cn(
             "h-auto shrink-0 px-3 py-1 text-sm font-medium",
-            role === "declined" ? "bg-muted text-muted-foreground" : "bg-brand-soft text-brand-strong",
+            role === "declined" ? "bg-muted text-muted-foreground" : "bg-brand-soft text-brand-text",
           )}
         >
           {ROLE_LABELS[role]}
@@ -78,7 +78,7 @@ function GameNightCard({ gameNight, role, members }: GameNightCardProps) {
 
       <Link
         href={gameNightPath(gameNight.id)}
-        className="mt-4 -ml-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-2 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="mt-4 -ml-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-2 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
       >
         View details
         <span className="sr-only"> for {name}</span>

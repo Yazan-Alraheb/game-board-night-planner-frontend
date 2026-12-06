@@ -144,7 +144,7 @@ async function handleRemoveFriend(friend: PublicUser) {
         </div>
 
         {message && (
-          <p role="status" className="mb-4 text-sm text-brand-strong">
+          <p role="status" className="mb-4 text-sm text-brand-text">
             {message}
           </p>
         )}
@@ -210,7 +210,7 @@ async function handleRemoveFriend(friend: PublicUser) {
                       {friend.name}
                     </h3>
 
-                    <p className="break-words text-sm font-medium text-brand-strong">
+                    <p className="break-words text-sm font-medium text-brand-text">
                       @{friend.username}
                     </p>
 

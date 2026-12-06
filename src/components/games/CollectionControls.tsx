@@ -9,7 +9,7 @@ import type { CollectionStatus } from "@/types/collection";
 const PRIMARY =
   "rounded-xl bg-brand-strong px-5 py-3 font-semibold text-white disabled:opacity-50";
 const SECONDARY =
-  "rounded-xl border border-brand-strong px-5 py-3 font-semibold text-brand-strong disabled:opacity-50";
+  "rounded-xl border border-brand-text px-5 py-3 font-semibold text-brand-text disabled:opacity-50";
 const DANGER =
   "rounded-xl border border-red-300 px-5 py-3 font-semibold text-red-600 disabled:opacity-50";
 
@@ -30,7 +30,7 @@ export default function CollectionControls({
   return (
     <section
       aria-labelledby="collection-heading"
-      className="mt-8 rounded-2xl bg-white p-6"
+      className="mt-8 rounded-2xl bg-card p-6"
     >
       <h2 id="collection-heading" className="text-2xl font-bold">
         Save this game
@@ -50,7 +50,7 @@ function CollectionBody({ collection, onSave, onRemove, onRetry }: CollectionCon
     case "signed-out":
       return (
         <p className="mt-3 text-muted-foreground">
-          <Link href={ROUTES.login} className="font-semibold text-brand-strong underline">
+          <Link href={ROUTES.login} className="font-semibold text-brand-text underline">
             Log in
           </Link>{" "}
           to save this game to your collection or wishlist.
@@ -86,13 +86,13 @@ function CollectionBody({ collection, onSave, onRemove, onRetry }: CollectionCon
       return (
         <div className="mt-3" aria-busy={busy}>
           {saved === "owned" && (
-            <p className="flex items-center gap-2 font-medium text-brand-strong">
+            <p className="flex items-center gap-2 font-medium text-brand-text">
               <CheckCircle2 className="size-5" aria-hidden="true" />
               Owned: this game is in your collection.
             </p>
           )}
           {saved === "wishlist" && (
-            <p className="flex items-center gap-2 font-medium text-brand-strong">
+            <p className="flex items-center gap-2 font-medium text-brand-text">
               <BookmarkCheck className="size-5" aria-hidden="true" />
               Wishlist: this game is on your wishlist.
             </p>

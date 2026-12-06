@@ -69,7 +69,7 @@ function GameRow({
   const ownerText = owners(entry);
 
   return (
-    <li className="flex gap-4 rounded-2xl border bg-white p-3">
+    <li className="flex gap-4 rounded-2xl border bg-card p-3">
       <GameImage
         gameId={game.id}
         name={game.name}
@@ -90,7 +90,7 @@ function GameRow({
               className={
                 selected
                   ? "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-destructive hover:bg-destructive/10 focus-visible:ring-3 focus-visible:ring-destructive/30 focus-visible:outline-none disabled:opacity-50"
-                  : "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50"
+                  : "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50"
               }
             >
               {pending ? (
@@ -171,7 +171,7 @@ function GamesBody({ games, canManage, pendingGameIds, onSelect, onRetry }: Sele
           {canManage && (
             <Link
               href={ROUTES.findGame}
-              className="mt-4 inline-flex min-h-11 items-center rounded-xl px-3 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="mt-4 inline-flex min-h-11 items-center rounded-xl px-3 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Find a game
             </Link>
@@ -193,7 +193,7 @@ function GamesBody({ games, canManage, pendingGameIds, onSelect, onRetry }: Sele
 
       {available.length > 0 && (
         <details className="group mt-6 rounded-2xl bg-surface-warm/70 p-4">
-          <summary className="cursor-pointer rounded-lg font-semibold text-brand-strong focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+          <summary className="cursor-pointer rounded-lg font-semibold text-brand-text focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
             Also in attendees&apos; collections ({available.length})
             <span className="block text-sm font-normal text-muted-foreground">
               Not selected for this night{canManage ? ". Add any of them to the plan." : "."}

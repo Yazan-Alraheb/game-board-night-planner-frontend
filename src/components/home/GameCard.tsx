@@ -44,7 +44,7 @@ function GameCard({ game, owned = false }: GameCardProps) {
     >
       <Card className="h-full gap-0 rounded-2xl py-0 transition hover:-translate-y-1 hover:shadow-lg">
         {/* Game image or fallback initials. */}
-        <div className="relative aspect-4/3 bg-white">
+        <div className="relative aspect-4/3 bg-card">
           {showImage ? (
             <img
               src={image_url}

@@ -66,7 +66,7 @@ function RecommendationCard({ recommendation, rank, mode, variant, action }: Rec
     <article
       aria-labelledby={headingId}
       className={cn(
-        "flex h-full overflow-hidden rounded-2xl border border-border bg-white shadow-sm",
+        "flex h-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm",
         featured ? "flex-col" : "flex-col sm:flex-row",
         rank === 1 && "ring-2 ring-brand-strong/30",
       )}
@@ -82,7 +82,7 @@ function RecommendationCard({ recommendation, rank, mode, variant, action }: Rec
         <span
           className={cn(
             "absolute top-3 left-3 flex items-center justify-center rounded-full font-bold shadow-sm",
-            rank <= 3 ? "bg-cta text-cta-foreground" : "bg-white text-foreground",
+            rank <= 3 ? "bg-cta text-cta-foreground" : "bg-card text-foreground",
             featured ? "size-10 text-sm" : "size-8 text-xs",
           )}
         >

@@ -139,7 +139,7 @@ function GameNights() {
             </div>
             <p className="mt-3 text-lg text-white/90">Manage your upcoming events and invitations.</p>
           </div>
-          <CreateGameNightLink className="self-start bg-white text-brand-strong hover:bg-brand-soft sm:self-auto" />
+          <CreateGameNightLink className="self-start bg-card text-brand-text hover:bg-brand-soft sm:self-auto" />
         </div>
       </section>
 
@@ -152,7 +152,7 @@ function GameNights() {
             className={cn(
               "mb-6 flex items-start justify-between gap-3 rounded-xl px-4 py-3 font-medium focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
               notice.tone === "success"
-                ? "bg-brand-soft text-brand-strong"
+                ? "bg-brand-soft text-brand-text"
                 : "bg-destructive/10 text-destructive",
             )}
           >
@@ -164,7 +164,7 @@ function GameNights() {
               type="button"
               onClick={() => setNotice(null)}
               aria-label="Dismiss message"
-              className="-m-2 flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="-m-2 flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -192,7 +192,7 @@ function GameNights() {
         <Tabs.Root value={tab} onValueChange={(value) => setTab(value as OverviewTab)}>
           <Tabs.List
             aria-label="Game night categories"
-            className="mb-8 grid grid-cols-2 gap-1 rounded-2xl bg-white p-1.5 ring-1 ring-foreground/10 sm:inline-grid sm:grid-cols-4"
+            className="mb-8 grid grid-cols-2 gap-1 rounded-2xl bg-card p-1.5 ring-1 ring-foreground/10 sm:inline-grid sm:grid-cols-4"
           >
             {TABS.map(({ value, label }) => {
               const count = groups?.[value].length;
@@ -209,7 +209,7 @@ function GameNights() {
                         "min-w-6 rounded-full px-1.5 text-sm tabular-nums",
                         value === "invitations" && count > 0
                           ? "bg-amber-200 text-amber-950"
-                          : "bg-black/10",
+                          : "bg-foreground/10",
                       )}
                     >
                       {count}
@@ -259,7 +259,7 @@ function TabEmptyState({
                 <button
                   type="button"
                   onClick={onShowInvitations}
-                  className="inline-flex h-11 items-center rounded-xl border border-brand-strong px-5 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="inline-flex h-11 items-center rounded-xl border border-brand-text px-5 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                 >
                   View {invitationCount} {invitationCount === 1 ? "invitation" : "invitations"}
                 </button>

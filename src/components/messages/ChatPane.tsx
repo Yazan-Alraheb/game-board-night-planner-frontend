@@ -76,11 +76,11 @@ const MessageList = memo(function MessageList({ conversation, messages, myId, ti
             key={message.id}
             className={cn(
               "max-w-[75%] min-w-0 rounded-2xl px-4 py-2",
-              mine ? "self-end bg-brand text-white" : "self-start border bg-white",
+              mine ? "self-end bg-brand text-white" : "self-start border bg-card",
             )}
           >
             {withSenders && !mine && (
-              <p className="truncate text-xs font-semibold text-brand-strong">
+              <p className="truncate text-xs font-semibold text-brand-text">
                 {sender ? sender.name : "Unknown member"}
                 {senderHandle && <span className="ml-1 font-normal text-muted-foreground">{senderHandle}</span>}
               </p>

@@ -46,7 +46,7 @@ function ConfirmDialog({
         <AlertDialog.Popup
           initialFocus={cancelRef}
           aria-busy={pending}
-          className="fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-white p-6 shadow-xl outline-none sm:p-7"
+          className="fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-card p-6 shadow-xl outline-none sm:p-7"
         >
           <AlertDialog.Title className="font-heading text-xl font-bold break-words">{title}</AlertDialog.Title>
           <AlertDialog.Description render={<div />} className="mt-3 space-y-2 text-foreground/80">
@@ -63,7 +63,7 @@ function ConfirmDialog({
             <AlertDialog.Close
               ref={cancelRef}
               disabled={pending}
-              className="inline-flex h-11 items-center justify-center rounded-xl border border-brand-strong px-5 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-brand-text px-5 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50"
             >
               Cancel
             </AlertDialog.Close>
