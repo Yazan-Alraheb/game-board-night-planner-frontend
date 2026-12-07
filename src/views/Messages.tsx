@@ -44,7 +44,7 @@ export default function Messages() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <div className="grid overflow-hidden rounded-3xl border bg-white md:h-[600px] md:grid-cols-[300px_1fr]">
+        <div className="grid overflow-hidden rounded-3xl border bg-card md:h-[600px] md:grid-cols-[300px_1fr]">
           {/* On small screens the list is capped so the open chat stays within reach. */}
           <aside className="flex max-h-80 min-h-0 flex-col border-b md:max-h-none md:border-r md:border-b-0">
             <div className="flex items-center justify-between border-b p-4">

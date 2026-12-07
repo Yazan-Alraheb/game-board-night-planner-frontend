@@ -9,7 +9,7 @@ import type { RecommendationMode } from "@/types/recommendation";
 
 const primaryButton =
   "h-11 rounded-xl bg-brand-strong px-5 text-base font-semibold text-brand-foreground hover:bg-brand";
-const outlineButton = "h-11 rounded-xl bg-white px-5 text-base";
+const outlineButton = "h-11 rounded-xl bg-card px-5 text-base";
 
 interface StatePanelProps {
   icon: ReactNode;
@@ -23,7 +23,7 @@ function StatePanel({ icon, title, children, actions, role }: StatePanelProps) {
   return (
     <section
       role={role}
-      className="flex flex-col items-center rounded-2xl border border-border bg-white px-5 py-10 text-center shadow-sm sm:px-10"
+      className="flex flex-col items-center rounded-2xl border border-border bg-card px-5 py-10 text-center shadow-sm sm:px-10"
     >
       {icon}
       <h2 className="mt-4 font-heading text-xl font-bold tracking-tight sm:text-2xl">{title}</h2>
@@ -42,7 +42,7 @@ export function LoadingResults() {
       </p>
       <div aria-hidden="true" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((index) => (
-          <div key={index} className="overflow-hidden rounded-2xl border border-border bg-white">
+          <div key={index} className="overflow-hidden rounded-2xl border border-border bg-card">
             <div className="aspect-4/3 animate-pulse bg-stone-200/70" />
             <div className="space-y-3 p-5">
               <div className="h-5 w-2/3 animate-pulse rounded bg-stone-200/70" />

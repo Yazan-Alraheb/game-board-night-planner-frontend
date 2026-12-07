@@ -23,7 +23,7 @@ const STYLES: Record<MyGameNightStatus | "unknown", BadgeStyle> = {
     label: "Going",
     pastLabel: "Attended",
     icon: CircleCheck,
-    className: "bg-brand-soft text-brand-strong",
+    className: "bg-brand-soft text-brand-text",
   },
   invited: {
     label: "Invited",

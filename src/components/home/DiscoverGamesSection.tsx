@@ -96,7 +96,7 @@ function DiscoverGamesSection() {
       {state.status === "error" && (
         <div
           role="alert"
-          className="flex flex-col items-start gap-4 rounded-2xl border border-destructive/20 bg-white p-6 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col items-start gap-4 rounded-2xl border border-destructive/20 bg-card p-6 sm:flex-row sm:items-center sm:justify-between"
         >
           <p className="text-base">
             We couldn&apos;t load games right now. Please check your connection and try again.
@@ -118,7 +118,7 @@ function DiscoverGamesSection() {
             ))}
           </ul>
         ) : (
-          <p className="rounded-2xl bg-white p-6 text-muted-foreground">No games available yet.</p>
+          <p className="rounded-2xl bg-card p-6 text-muted-foreground">No games available yet.</p>
         ))}
     </section>
   );

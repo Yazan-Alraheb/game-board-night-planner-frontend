@@ -175,7 +175,7 @@ function FindGameWizard({ userId }: FindGameWizardProps) {
         <form onSubmit={handleSubmit} noValidate className="mt-8">
           <section
             aria-labelledby="step-heading"
-            className="rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-8"
+            className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8"
           >
             <p className="text-sm font-medium text-muted-foreground">
               Step {step + 1} of {STEPS.length}
@@ -231,7 +231,7 @@ function FindGameWizard({ userId }: FindGameWizardProps) {
               variant="outline"
               onClick={handleBack}
               disabled={step === 0}
-              className="h-11 rounded-xl bg-white px-5 text-base"
+              className="h-11 rounded-xl bg-card px-5 text-base"
             >
               <ArrowLeft aria-hidden="true" />
               Back

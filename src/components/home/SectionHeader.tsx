@@ -17,7 +17,7 @@ function SectionHeader({ id, title, action }: SectionHeaderProps) {
       {action && (
         <Link
           href={action.to}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md text-base font-medium text-brand hover:text-brand-strong hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:text-lg"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-md text-base font-medium text-brand hover:text-brand-text hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:text-lg"
         >
           {action.label}
         </Link>

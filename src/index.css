@@ -144,6 +144,8 @@
     --color-cta: var(--cta);
     --color-cta-foreground: var(--cta-foreground);
     --color-surface-warm: var(--surface-warm);
+    /* Green used for text and borders: dark green on light pages, light green on dark ones. */
+    --color-brand-text: var(--brand-text);
 }
 
 :root {
@@ -157,4 +159,17 @@
     --cta: #d33a62;
     --cta-foreground: #ffffff;
     --surface-warm: #f8f5f0;
+    --brand-text: #0d6b4a;
+}
+
+:root {
+    color-scheme: light;
+}
+
+/* Dark mode: only the colours that need to change. The other brand colours already work on dark. */
+.dark {
+    color-scheme: dark;
+    --brand-text: #5fd6a6;
+    --brand-soft: #123a2c;
+    --surface-warm: #161412;
 }

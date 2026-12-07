@@ -89,7 +89,7 @@ export default function Login({ next }: { next?: string }) {
         <p className="mt-6 text-center text-sm text-muted-foreground">
           Don't have an account?{" "}
           <Link href={`${ROUTES.register}?next=${encodeURIComponent(destination)}`}
-            className="font-semibold text-brand-strong hover:underline">Sign up</Link>
+            className="font-semibold text-brand-text hover:underline">Sign up</Link>
         </p>
       </Card>
     </div>

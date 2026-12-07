@@ -123,7 +123,7 @@ function CollectionView({ userId }: { userId: number | null }) {
               onClick={() => setActiveTab(tab)}
               className={cn(
                 TAB_CLASS,
-                activeTab === tab ? "bg-brand-strong text-white" : "border bg-white text-foreground hover:bg-muted",
+                activeTab === tab ? "bg-brand-strong text-white" : "border bg-card text-foreground hover:bg-muted",
               )}
             >
               {label}
@@ -151,13 +151,13 @@ function CollectionView({ userId }: { userId: number | null }) {
         )}
 
         {source !== null && visibleGames.length === 0 && (
-          <div className="mt-4 rounded-2xl border-2 border-dashed bg-white p-8 text-center">
+          <div className="mt-4 rounded-2xl border-2 border-dashed bg-card p-8 text-center">
             <p className="text-muted-foreground">
               {activeTab === "owned" ? "No owned games yet." : "Your wishlist is empty."}
             </p>
             <Link
               href={ROUTES.browse}
-              className="mt-3 inline-flex min-h-11 items-center rounded-lg px-3 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="mt-3 inline-flex min-h-11 items-center rounded-lg px-3 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Browse games
             </Link>
@@ -176,7 +176,7 @@ function CollectionView({ userId }: { userId: number | null }) {
                   <GameCard game={entry.game} />
 
                   {entry.status === "owned" && (
-                    <div className="mt-3 flex items-center gap-1 text-sm font-medium text-brand-strong">
+                    <div className="mt-3 flex items-center gap-1 text-sm font-medium text-brand-text">
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       Owned
                     </div>
@@ -187,7 +187,7 @@ function CollectionView({ userId }: { userId: number | null }) {
                       type="button"
                       disabled={isWorking}
                       onClick={() => changeStatus(entry.game.id, movingTo)}
-                      className="w-full rounded-lg border bg-white px-3 py-2 text-sm font-medium text-foreground hover:bg-muted disabled:opacity-50"
+                      className="w-full rounded-lg border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-muted disabled:opacity-50"
                     >
                       {isWorking && removalTarget === null ? "Updating..." : movingLabel}
                     </button>
@@ -197,7 +197,7 @@ function CollectionView({ userId }: { userId: number | null }) {
                       disabled={isWorking}
                       onClick={() => requestRemove(entry)}
                       aria-label={`Remove ${entry.game.name}`}
-                      className="w-full rounded-lg border border-destructive/40 bg-white px-3 py-2 text-sm font-medium text-destructive hover:bg-destructive/10 disabled:opacity-50"
+                      className="w-full rounded-lg border border-destructive/40 bg-card px-3 py-2 text-sm font-medium text-destructive hover:bg-destructive/10 disabled:opacity-50"
                     >
                       Remove
                     </button>

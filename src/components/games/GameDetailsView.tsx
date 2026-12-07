@@ -59,7 +59,7 @@ export default function GameDetailsView({
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
           href={ROUTES.browse}
-          className="inline-flex items-center gap-2 text-brand-strong"
+          className="inline-flex items-center gap-2 text-brand-text"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to games
@@ -67,7 +67,7 @@ export default function GameDetailsView({
 
         <div className="mt-8 grid gap-8 lg:grid-cols-2">
           <Card className="overflow-hidden rounded-2xl p-0">
-            <div className="aspect-4/3 bg-white">
+            <div className="aspect-4/3 bg-card">
               {game.image_url ? (
                 <img
                   src={game.image_url}
@@ -106,7 +106,7 @@ export default function GameDetailsView({
             )}
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-xl bg-white p-4">
+              <div className="rounded-xl bg-card p-4">
                 <p className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Users className="size-4 text-brand" aria-hidden="true" />
                   Players
@@ -116,7 +116,7 @@ export default function GameDetailsView({
                 </p>
               </div>
 
-              <div className="rounded-xl bg-white p-4">
+              <div className="rounded-xl bg-card p-4">
                 <p className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Clock className="size-4 text-brand" aria-hidden="true" />
                   Play time
@@ -124,7 +124,7 @@ export default function GameDetailsView({
                 <p className="mt-2 font-semibold">{formatPlaytime(game.playtime)}</p>
               </div>
 
-              <div className="rounded-xl bg-white p-4">
+              <div className="rounded-xl bg-card p-4">
                 <p className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Star className="size-4 text-brand" aria-hidden="true" />
                   Rating
@@ -142,7 +142,7 @@ export default function GameDetailsView({
               onRetry={onRetryCollection}
             />
 
-            <div className="mt-8 rounded-2xl bg-white p-6">
+            <div className="mt-8 rounded-2xl bg-card p-6">
               <h2 className="text-2xl font-bold">More information</h2>
 
               <p className="mt-4">

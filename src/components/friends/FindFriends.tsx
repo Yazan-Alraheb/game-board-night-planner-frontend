@@ -151,7 +151,7 @@ export default function FindFriends({
       )}
 
       {message && (
-        <p role="status" className="text-sm text-brand-strong">
+        <p role="status" className="text-sm text-brand-text">
           {message}
         </p>
       )}
@@ -197,7 +197,7 @@ export default function FindFriends({
                     {user.name}
                   </h3>
 
-                  <p className="break-words text-sm font-medium text-brand-strong">
+                  <p className="break-words text-sm font-medium text-brand-text">
                     @{user.username}
                   </p>
 

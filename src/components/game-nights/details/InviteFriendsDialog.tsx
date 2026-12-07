@@ -31,7 +31,7 @@ function InviteFriendsDialog({ open, onOpenChange, gameNightName, existingMember
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/40 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl bg-white shadow-xl outline-none">
+        <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl bg-card shadow-xl outline-none">
           <div className="flex items-start justify-between gap-3 border-b p-6 pb-4">
             <div className="min-w-0">
               <Dialog.Title className="font-heading text-xl font-bold">Invite friends</Dialog.Title>
@@ -165,7 +165,7 @@ function FriendList({
         {!hasAnyFriends && (
           <Link
             href={ROUTES.friends}
-            className="mt-3 inline-flex min-h-11 items-center rounded-xl px-3 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="mt-3 inline-flex min-h-11 items-center rounded-xl px-3 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             Find friends
           </Link>
@@ -187,7 +187,7 @@ function FriendList({
                 <MemberAvatar user={friend} />
                 <UserName user={friend} />
                 {done ? (
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-strong">
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-text">
                     <Check className="size-4" aria-hidden="true" />
                     Invited
                   </span>

@@ -19,7 +19,7 @@ interface StatusStyle {
 // Icon + text for every status, so it never relies on colour alone.
 const STATUS: Record<"host" | GameNightMember["status"], StatusStyle> = {
   host: { label: "Host", icon: Crown, className: "bg-brand-strong text-brand-foreground" },
-  accepted: { label: "Going", icon: CircleCheck, className: "bg-brand-soft text-brand-strong" },
+  accepted: { label: "Going", icon: CircleCheck, className: "bg-brand-soft text-brand-text" },
   pending: {
     label: "Awaiting reply",
     icon: MailQuestion,
@@ -48,7 +48,7 @@ export function UserName({ user, isMe = false }: { user: PublicUser; isMe?: bool
         {isMe && <span className="font-normal text-muted-foreground"> (you)</span>}
       </span>
       {user.username && (
-        <span className="block text-sm font-medium break-all text-brand-strong">@{user.username}</span>
+        <span className="block text-sm font-medium break-all text-brand-text">@{user.username}</span>
       )}
     </span>
   );
@@ -107,7 +107,7 @@ function AttendeesSection({ members, hostId, userId, canInvite, onInvite, onRetr
             <button
               type="button"
               onClick={onInvite}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               <UserPlus className="size-4" aria-hidden="true" />
               Invite friends
@@ -198,7 +198,7 @@ export function RetryButton({ onClick, label }: { onClick: () => void; label: st
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-semibold text-brand-strong hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-semibold text-brand-text hover:bg-brand-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
     >
       <RotateCcw className="size-4" aria-hidden="true" />
       Retry

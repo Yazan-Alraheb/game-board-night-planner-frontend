@@ -109,9 +109,9 @@ function PresetOrCustomNumber({
             aria-invalid={error && !isPreset ? true : undefined}
             aria-describedby={errorId}
             className={cn(
-              "h-11 w-24 rounded-xl border-2 bg-white px-3 text-base outline-none transition-colors",
-              "focus-visible:border-brand-strong focus-visible:ring-3 focus-visible:ring-brand/30",
-              customText !== "" ? "border-brand-strong" : "border-border",
+              "h-11 w-24 rounded-xl border-2 bg-card px-3 text-base outline-none transition-colors",
+              "focus-visible:border-brand-text focus-visible:ring-3 focus-visible:ring-brand/30",
+              customText !== "" ? "border-brand-text" : "border-border",
               "aria-invalid:border-destructive",
             )}
           />

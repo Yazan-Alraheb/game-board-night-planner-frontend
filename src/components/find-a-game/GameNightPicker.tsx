@@ -130,11 +130,11 @@ function GameNightPicker({
                     <span className="flex shrink-0 flex-col items-end gap-1 self-start">
                       <Badge
                         className={cn(
-                          "h-auto px-2.5 py-0.5 text-xs font-medium text-brand-strong",
+                          "h-auto px-2.5 py-0.5 text-xs font-medium text-brand-text",
                           // The selected card is already brand-soft, so the badge switches to
                           // white with a border to stay visible.
                           selectedId === gameNight.id
-                            ? "border-brand-strong/30 bg-white"
+                            ? "border-brand-text/30 bg-card"
                             : "bg-brand-soft",
                         )}
                       >

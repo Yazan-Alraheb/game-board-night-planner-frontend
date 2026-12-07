@@ -139,7 +139,7 @@ export default function Register({ next }: { next?: string }) {
         <p className="mt-6 text-center text-sm text-muted-foreground">
           Already have an account?{" "}
           <Link href={`${ROUTES.login}?next=${encodeURIComponent(destination)}`}
-            className="font-semibold text-brand-strong hover:underline">Log In</Link>
+            className="font-semibold text-brand-text hover:underline">Log In</Link>
         </p>
       </Card>
     </div>

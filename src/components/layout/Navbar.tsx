@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import ThemeToggle from "@/components/layout/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/lib/routes";
 import { useAuth } from "@/auth/useAuth";
@@ -62,8 +63,8 @@ function navLinkClass(isActive: boolean) {
   return cn(
     "rounded-lg px-4 py-2 text-base font-medium whitespace-nowrap transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
     isActive
-      ? "text-brand-strong"
-      : "text-muted-foreground hover:text-brand-strong"
+      ? "text-brand-text"
+      : "text-muted-foreground hover:text-brand-text"
   );
 }
 
@@ -71,8 +72,8 @@ function menuItemClass(isActive = false) {
   return cn(
     "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-[color,background-color,box-shadow] duration-200 focus-visible:bg-brand-soft focus-visible:outline-none",
     isActive
-      ? "bg-brand-soft text-brand-strong"
-      : "text-foreground hover:bg-brand-soft hover:text-brand-strong",
+      ? "bg-brand-soft text-brand-text"
+      : "text-foreground hover:bg-brand-soft hover:text-brand-text",
     "hover:shadow-[0_0_14px_-6px_var(--color-brand)]"
   );
 }
@@ -145,7 +146,7 @@ function Navbar() {
   }, [profileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
         {/* Logo */}
         <Link
@@ -185,6 +186,7 @@ function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <ThemeToggle />
           {session ? (
             /* Profile dropdown */
             <div ref={profileRef} className="relative">
@@ -220,7 +222,7 @@ function Navbar() {
               <div
                 id={PROFILE_MENU_ID}
                 className={cn(
-                  "absolute top-full right-0 mt-2 w-64 origin-top-right rounded-2xl border bg-white p-2 shadow-xl transition duration-150 ease-out",
+                  "absolute top-full right-0 mt-2 w-64 origin-top-right rounded-2xl border bg-card p-2 shadow-xl transition duration-150 ease-out",
                   profileOpen
                     ? "visible translate-y-0 scale-100 opacity-100"
                     : "pointer-events-none invisible -translate-y-1 scale-95 opacity-0"
@@ -301,7 +303,7 @@ function Navbar() {
               onClick={closeAll}
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                "h-10 rounded-xl border-brand-strong px-5 font-semibold text-brand-strong transition-shadow duration-200 hover:bg-brand-soft",
+                "h-10 rounded-xl border-brand-text px-5 font-semibold text-brand-text transition-shadow duration-200 hover:bg-brand-soft",
                 HOVER_GLOW
               )}
             >
@@ -334,7 +336,7 @@ function Navbar() {
         <nav
           id={MOBILE_MENU_ID}
           aria-label="Main"
-          className="border-t bg-white lg:hidden"
+          className="border-t bg-card lg:hidden"
         >
           <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6">
             {NAV_ITEMS.map((item) => {

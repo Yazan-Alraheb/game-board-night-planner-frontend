@@ -18,7 +18,7 @@ const MAX_AVATARS = 3;
 function OwnerList({ owners, mode }: OwnerListProps) {
   if (mode === "personal") {
     return (
-      <Badge className="h-auto bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand-strong">
+      <Badge className="h-auto bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand-text">
         In your collection
       </Badge>
     );

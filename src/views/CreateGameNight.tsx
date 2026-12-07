@@ -163,7 +163,7 @@ function CreateGameNightForm() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <form onSubmit={handleSubmit} className="grid overflow-hidden rounded-3xl border bg-white lg:grid-cols-[1fr_340px]">
+        <form onSubmit={handleSubmit} className="grid overflow-hidden rounded-3xl border bg-card lg:grid-cols-[1fr_340px]">
           <div className="flex flex-col gap-10 p-6 sm:p-10">
             <FormSection step="01" title="The details">
               <div className="grid gap-4 text-sm font-medium sm:grid-cols-2">
@@ -182,7 +182,7 @@ function CreateGameNightForm() {
                 empty={
                   <>
                     No games in your collection yet.{" "}
-                    <Link href={ROUTES.browse} className="font-semibold text-brand-strong hover:underline">Browse games</Link>
+                    <Link href={ROUTES.browse} className="font-semibold text-brand-text hover:underline">Browse games</Link>
                   </>
                 }
               >
@@ -211,7 +211,7 @@ function CreateGameNightForm() {
                 empty={
                   <>
                     No friends to invite yet.{" "}
-                    <Link href={ROUTES.friends} className="font-semibold text-brand-strong hover:underline">Find friends</Link>
+                    <Link href={ROUTES.friends} className="font-semibold text-brand-text hover:underline">Find friends</Link>
                   </>
                 }
               >
@@ -225,7 +225,7 @@ function CreateGameNightForm() {
                             <Avatar person={f} className={cn("size-16 text-lg", on && "ring-4 ring-brand")} />
                             {on && <Check className="absolute -right-1 -bottom-1 size-6 rounded-full bg-brand p-1 text-white" />}
                           </span>
-                          <span className={cn("max-w-full truncate", on && "text-brand-strong")}>{f.name}</span>
+                          <span className={cn("max-w-full truncate", on && "text-brand-text")}>{f.name}</span>
                         </button>
                       );
                     })}
@@ -238,11 +238,11 @@ function CreateGameNightForm() {
           <aside className="relative flex flex-col gap-5 border-t-2 border-dashed bg-brand-soft/40 p-6 sm:p-8 lg:border-t-0 lg:border-l-2" aria-label="Your game night">
             <span className="absolute -top-4 -left-4 size-8 rounded-full border bg-surface-warm" />
             <span className="absolute -top-4 -right-4 size-8 rounded-full border bg-surface-warm lg:top-auto lg:-bottom-4 lg:-left-4" />
-            <p className="font-mono text-xs tracking-widest text-brand-strong uppercase">Now playing</p>
+            <p className="font-mono text-xs tracking-widest text-brand-text uppercase">Now playing</p>
             {featured ? (
               <GameArt game={featured} className="aspect-square overflow-hidden rounded-2xl border" />
             ) : (
-              <Link href={ROUTES.collection} className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border bg-white text-muted-foreground hover:border-brand hover:text-brand-strong">
+              <Link href={ROUTES.collection} className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border bg-card text-muted-foreground hover:border-brand hover:text-brand-text">
                 <Dices className="size-10" aria-hidden="true" />
                 <span className="text-sm">Add a game from your collection</span>
               </Link>
@@ -255,7 +255,7 @@ function CreateGameNightForm() {
               <InfoRow icon={CalendarDays}>{date ? formatEventDate(date.toISOString()) : <span className="text-muted-foreground">Pick a date</span>}</InfoRow>
               <InfoRow icon={MapPin}>{form.location || <span className="text-muted-foreground">Add a location</span>}</InfoRow>
               <InfoRow icon={Users}>
-                {guests.map((f) => <Avatar key={f.id} person={f} className="-mr-3 size-7 text-[10px] ring-2 ring-white" />)}
+                {guests.map((f) => <Avatar key={f.id} person={f} className="-mr-3 size-7 text-[10px] ring-2 ring-card" />)}
                 <span className={cn("text-muted-foreground", guests.length > 0 && "ml-4")}>{guests.length ? `${guests.length} guests` : "Invite your crew"}</span>
               </InfoRow>
             </div>

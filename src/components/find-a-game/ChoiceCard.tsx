@@ -42,10 +42,10 @@ function ChoiceCard({
   return (
     <label
       className={cn(
-        "relative flex min-h-14 cursor-pointer gap-3 rounded-2xl border-2 bg-white transition-colors",
+        "relative flex min-h-14 cursor-pointer gap-3 rounded-2xl border-2 bg-card transition-colors",
         "hover:border-brand/60 hover:bg-brand-soft/40",
         "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-brand/40",
-        checked ? "border-brand-strong bg-brand-soft hover:bg-brand-soft" : "border-border",
+        checked ? "border-brand-text bg-brand-soft hover:bg-brand-soft" : "border-border",
         isTile
           ? "flex-col items-center justify-center px-4 py-6 text-center sm:py-8"
           : "items-center px-4 py-3 sm:px-5",
@@ -66,7 +66,7 @@ function ChoiceCard({
           aria-hidden="true"
           className={cn(
             "flex shrink-0 items-center justify-center",
-            checked ? "text-brand-strong" : "text-muted-foreground",
+            checked ? "text-brand-text" : "text-muted-foreground",
           )}
         >
           {icon}
@@ -74,7 +74,7 @@ function ChoiceCard({
       )}
 
       <span className={cn("flex min-w-0 flex-col gap-0.5", !isTile && "flex-1")}>
-        <span className={cn("font-semibold", checked ? "text-brand-strong" : "text-foreground")}>
+        <span className={cn("font-semibold", checked ? "text-brand-text" : "text-foreground")}>
           {label}
         </span>
         {hint && <span className="text-sm text-muted-foreground">{hint}</span>}
@@ -85,7 +85,7 @@ function ChoiceCard({
       {checked && (
         <CheckCircle2
           aria-hidden="true"
-          className={cn("size-5 shrink-0 text-brand-strong", isTile && "absolute top-3 right-3")}
+          className={cn("size-5 shrink-0 text-brand-text", isTile && "absolute top-3 right-3")}
         />
       )}
     </label>
